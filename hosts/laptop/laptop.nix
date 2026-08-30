@@ -1,7 +1,6 @@
 {
   modulesPath,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -11,7 +10,6 @@
     ../../base/configuration.nix
     ../../gui/gui.nix
     ../../gui/modules/kernel.nix 
-    inputs.noctalia-greeter.nixosModules.default
   ];
 
   # boot
@@ -67,12 +65,18 @@
   ];
     
   # auto-cpufreq
-  programs.auto-cpufreq.enable = true;
+  services.auto-cpufreq.enable = true;
 
   # fingerpint
-  services.fprintd.enable = true;
-  services.fprintd.tod.enable = true;
-  services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix;
+  services = {
+    fprintd = {
+      enable = true;
+      #tod = {
+        #enable = true;
+        #driver = pkgs.libfprint-2-tod1-goodix;
+      #};
+    };
+  };
 
   # home-manager
   home-manager = {

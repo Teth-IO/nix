@@ -6,7 +6,13 @@
   # boot
   boot = {
     loader = {
-      limine.enable = true;
+      limine = {
+        enable = true;
+        style = {
+          wallpapers = [ "/dev/null" ];
+          backdrop = "000000";
+        };
+      };
       efi.canTouchEfiVariables = true;
     };
     tmp = {
@@ -106,7 +112,7 @@
     # cleaning des vielles générations
     gc = {
       automatic = true;
-      dates = "weekly";
+      dates = "daily";
       options = "--delete-older-than 7d";
     };
   };
@@ -130,5 +136,7 @@
     git
     curl
     wget
+    dig
+    openssl
   ];
 }

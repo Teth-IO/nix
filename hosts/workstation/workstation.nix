@@ -1,7 +1,6 @@
 {
   modulesPath,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -11,7 +10,6 @@
     ../../base/configuration.nix
     ../../gui/gui.nix
     ../../gui/modules/kernel.nix 
-    inputs.noctalia-greeter.nixosModules.default
   ];
 
   # boot

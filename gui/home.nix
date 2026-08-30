@@ -64,9 +64,9 @@
     enable = true;
     settings = {
       General = {
-        useGrimAdapter = true;
+        #useGrimAdapter = true;
         disabledTrayIcon = true;
-        disabledGrimWarning = true;
+        #disabledGrimWarning = true;
       };
     };
   };

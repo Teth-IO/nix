@@ -4,10 +4,7 @@ La configuration communes a toutes mes installations avec interfaces graphique
 
 ## overlays
 
-permet d'override le parametrage des packages :
-on override niri par celui de niri-flake
-on cree kernllvmPackages pour override le parametrage par defaut de llvmPackages
-...
+permet d'override le parametrage des packages pour divers fix
 
 ## utilisateurs
 
@@ -83,7 +80,7 @@ Ici le disque est compressé en ZSTD compression level 1. LZ4 aurait été plus 
 
 # kernel.nix
 
-override du kernel latest avec optimization d'achitecure et compilé en thinlto  
+override du kernel latest avec optimization d'achitecure et compilé en fulllto  
 https://wiki.gentoo.org/wiki/Kernel/Optimization
 
 compilation :  
@@ -91,6 +88,7 @@ compilation :
 - en march=native avec la config associe (kernel 6.16+)  
 - avec fulltlo et la config associe (kernel 5.12+)  
 - en -O3 (n'est pas recommandé)
+- avec le Control-Flow Integrity de clang
 
 note : les options de configuration du kernel en fonctionnement sont disponibles sous /proc/config.gz  
 exemple :  
