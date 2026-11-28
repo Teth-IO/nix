@@ -19,7 +19,7 @@
 
        :ui
        doom
-       doom-dashboard
+       dashboard ; anciennement doom-dashboard
        modeline
        nav-flash
        ophints
@@ -46,6 +46,7 @@
        (nix +lsp)
        markdown
        yaml
+       org
 
        :tools
        (lsp +eglot)

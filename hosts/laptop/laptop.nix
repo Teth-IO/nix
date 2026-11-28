@@ -9,7 +9,6 @@
     ../../gui/disk-config.nix
     ../../base/configuration.nix
     ../../gui/gui.nix
-    ../../gui/modules/kernel.nix 
   ];
 
   # boot
@@ -31,7 +30,7 @@
   # réseau
   networking = {
     hostName = "laptop";
-    nameservers = [ "9.9.9.9" ];
+    nameservers = [ "1.1.1.1" ];
     networkmanager = {
       enable = true;
       wifi.powersave = true;

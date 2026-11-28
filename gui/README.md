@@ -4,12 +4,21 @@ La configuration communes a toutes mes installations avec interfaces graphique
 
 ## overlays
 
-permet d'override le parametrage des packages pour divers fix
+permet d'override le parametrage des packages pour fix divers problèmes
 
 ## utilisateurs
 
 ici `mutableUsers = false;` pour les rendre declaratif, autrement dit les utilisateurs ne seront pas gerables autrement que par les fichiers de configurations.
 le mdp correspond au secret dans password.json gérer par sops-nix
+`hashedPasswordFile = config.sops.secrets.password.path;`
+il se déclare aussi d'une façon specifique sous sops-nix :
+
+``` nix
+      password = {
+        neededForUsers = true;
+        sopsFile = ./secrets/password.json;
+      };
+```
 
 ## securité
 
@@ -21,6 +30,8 @@ rtkit est la pour du real-time scheduling de certain process et donc ameliorer l
 
 a l'inverse du server qui lui est en LTS pour la compatibilite ZFS on utilise ici le kernel latest (voir kernel.nix) pour la performance et le BTFS pour beneficier du COW, checksumming et autres attributs d'un fs moderne.
 Activation du trim et scrub
+
+trimming car définir un discard au niveau des options de montage a un impact sur les performances, planifier un block discard périodique est généralement mieux
 
 ## GUI
 
@@ -76,19 +87,26 @@ divers optimisation dans le parametrage du system de fichier :
                         ];
 ```
 
-Ici le disque est compressé en ZSTD compression level 1. LZ4 aurait été plus performant (ce qu'on utilise pour le server sous ZFS) vu qu'on ne cherche pas non plus une forte compression mais n'est pas supporté
+Ici le disque est compressé en ZSTD compression level 1 avec divers optimizations pour ssd  
+Pas de discard au niveau du montage car cela degrade les perf. un trimming perdiodique est plus adapte.
 
-# kernel.nix
+# kernel
 
-override du kernel latest avec optimization d'achitecure et compilé en fulllto  
+override du kernel latest avec config cachyos compile avec optimization d'achitecure et fulllto  
 https://wiki.gentoo.org/wiki/Kernel/Optimization
 
 compilation :  
 - en LLVM/clang  
 - en march=native avec la config associe (kernel 6.16+)  
 - avec fulltlo et la config associe (kernel 5.12+)  
-- en -O3 (n'est pas recommandé)
+- en -O3
 - avec le Control-Flow Integrity de clang
+
+optimization :
+- bore scheduler bore
+- full preemption
+- bbr3
+- huge page
 
 note : les options de configuration du kernel en fonctionnement sont disponibles sous /proc/config.gz  
 exemple :  

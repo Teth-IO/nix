@@ -1,0 +1,18 @@
+{
+    "extends": [
+        "config:recommended", 
+        ":disableDependencyDashboard"
+    ],
+    "prHourlyLimit": 99,
+    "prConcurrentLimit": 99,
+    "lockFileMaintenance": {
+        "enabled": true,
+        "automerge": true,
+        "schedule": [
+            "at any time"
+        ]
+    },
+    "nix": {
+        "enabled": true
+    },
+}

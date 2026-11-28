@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -16,10 +16,10 @@
       url = "github:marienz/nix-doom-emacs-unstraightened";
       inputs = {
         doomdir.url = "./gui/modules/doom.d";
-        # Optional, to download less. Neither the module nor the overlay uses this input.
-        nixpkgs.follows = "";
+        nixpkgs.follows = "nixpkgs";
       };
     };
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
   outputs = inputs: 
@@ -66,6 +66,13 @@
           };
         }
         inputs.sops-nix.nixosModules.sops
+        ({ pkgs, ... }:
+          {
+            nixpkgs.overlays = [
+              inputs.nix-cachyos-kernel.overlays.default
+            ];
+          }
+        )
       ];
     };
     nixosConfigurations.workstation = inputs.nixpkgs.lib.nixosSystem {
@@ -87,6 +94,13 @@
           };
         }
         inputs.sops-nix.nixosModules.sops
+        ({ pkgs, ... }:
+          {
+            nixpkgs.overlays = [
+              inputs.nix-cachyos-kernel.overlays.default
+            ];
+          }
+        )
       ];
     };
   };

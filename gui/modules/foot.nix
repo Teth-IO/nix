@@ -40,27 +40,27 @@
         sixel = "yes";
       };
       colors-dark = {
-        background = "1b1b1b";
-        foreground = "ffffff";
+        background = "000000";
+        foreground = "e5e5e5";
       
         # normal
-        regular0 = "161616";
-        regular1 = "ee5396";
-        regular2 = "42be65";
-        regular3 = "ff7eb6";
-        regular4 = "33b1ff"; # background color des apps en TUI
-        regular5 = "be95ff";
-        regular6 = "3ddbd9";
-        regular7 = "ffffff";
+        regular0 = "000000";
+        regular1 = "cd0000";
+        regular2 = "00cd00";
+        regular3 = "cdcd00";
+        regular4 = "0000ee"; # background color des apps en TUI
+        regular5 = "cd00cd";
+        regular6 = "00cdcd";
+        regular7 = "e5e5e5";
       
         # bright
-        bright0 = "525252";
-        bright1 = "ee5396";
-        bright2 = "42be65";
-        bright3 = "ff7eb6";
-        bright4 = "33b1ff";
-        bright5 = "be95ff";
-        bright6 = "3ddbd9";
+        bright0 = "7f7f7f";
+        bright1 = "ff0000";
+        bright2 = "00ff00";
+        bright3 = "ffff00";
+        bright4 = "5c5cff";
+        bright5 = "ff00ff";
+        bright6 = "00ffff";
         bright7 = "ffffff";
       };
     };

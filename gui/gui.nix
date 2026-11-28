@@ -5,16 +5,29 @@
 }:
 {
   nixpkgs.config.allowUnfree = true;
-
-  nixpkgs.overlays = [ 
+  
+  nixpkgs.overlays = [
     # skip les check d'openldap qui plante h24
     (_: prev: {
       openldap = prev.openldap.overrideAttrs {
         doCheck = !prev.stdenv.hostPlatform.isi686;
       };
     })
+    (final: prev: {
+      buildGo125Module = prev.buildGoModule;
+    })
   ];
-    
+
+  # kernel
+  boot.kernelPackages = pkgs.linuxKernel.packagesFor
+    (pkgs.cachyosKernels.linux-cachyos-latest.override {
+      lto = "full";
+      bbr3 = true;
+      processorOpt = "native";
+      kcfi = true;
+      cpusched = "bore";
+    });
+  
   # fonts
   fonts = {
     enableDefaultPackages = true;
@@ -30,7 +43,7 @@
     };
   };
 
-  # BTFS
+  # BTRFS
   services.btrfs.autoScrub.enable = true;
   services.fstrim.enable = true;
 
@@ -45,7 +58,7 @@
     enable = true;
     alsa.enable = true;
     alsa.support32Bit = true;
-    jack.enable = true;
+    #jack.enable = true; deprecated
     pulse.enable = true;
   };
 
@@ -61,10 +74,26 @@
   # XDG Desktop Portals
   xdg.portal = {
     enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
-    configPackages = [ pkgs.gnome-session ];
+    config = {
+      common = {
+        default = [
+          "gnome"
+          "gtk"
+        ];
+      };
+      niri = {
+        default = [
+          "gnome"
+          "gtk"
+        ];
+      };
+    };
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gnome
+      xdg-desktop-portal-gtk
+    ];
   };
-  environment.pathsToLink = [ "/share/xdg-desktop-portal" "/share/applications" ];
+  #environment.pathsToLink = [ "/share/xdg-desktop-portal" "/share/applications" ];
 
   # security
   security = {
@@ -104,21 +133,24 @@
   # nautilus
   services.gvfs.enable = true;
 
-  # correction agent ssh
+  # keyring et agent ssh
   services.gnome.gcr-ssh-agent.enable = false;
   programs.ssh.startAgent = true;
 
   # sops-nix
-  sops.age.keyFile = "/root/.config/sops/age/keys.txt";
-  sops.secrets = {
-    keepass = {
-      format = "binary";
-      sopsFile = ./secrets/keepass;
-      mode = "444";
-    };
-    password = {
-      neededForUsers = true;
-      sopsFile = ./secrets/password.json;
+  sops = {
+    age.keyFile = "/root/.config/sops/age/keys.txt";
+    secrets = {
+      keepass = {
+        format = "binary";
+        sopsFile = ./secrets/keepass;
+        mode = "400";
+        owner = config.users.users.teth-io.name;
+      };
+      password = {
+        neededForUsers = true;
+        sopsFile = ./secrets/password.json;
+      };
     };
   };
 
@@ -184,5 +216,6 @@
     busybox
     unrar
     dmidecode
+    linuxPackages_latest.cpupower
   ];
 }

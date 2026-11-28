@@ -23,8 +23,6 @@
       gtk.enable = true;
       x11.enable = true;
     };
-
-    packages = with pkgs; [ xwayland-satellite ];
   };
 
   # theme qt/gtk (police, icones, ...)
@@ -57,6 +55,7 @@
   # doom emacs https://github.com/marienz/nix-doom-emacs-unstraightened
   programs.doom-emacs = {
     enable = true;
+    emacs = pkgs.emacs-pgtk;
   };
 
   # flameshot

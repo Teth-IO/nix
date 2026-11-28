@@ -9,7 +9,6 @@
     ../../gui/disk-config.nix
     ../../base/configuration.nix
     ../../gui/gui.nix
-    ../../gui/modules/kernel.nix 
   ];
 
   # boot
@@ -18,7 +17,7 @@
   # réseau
   networking = {
     hostName = "workstation";
-    nameservers = [ "9.9.9.9" ];
+    nameservers = [ "1.1.1.1" ];
     networkmanager = {
       enable = true;
       wifi.powersave = true;
@@ -27,9 +26,8 @@
     dhcpcd.enable = false;
     extraHosts =
       "
-        192.168.1.200 gitea.lan
-        192.168.1.200 headlamp.lan
-        192.168.1.200 technitium.lan
+        192.168.1.201 gitea.lan
+        192.168.1.201 technitium.lan
       ";
   };
 
@@ -62,8 +60,8 @@
   # règles udev pour openrgb
   services.hardware.openrgb.enable = true;
 
-  # openrazer
-  hardware.openrazer.enable = true;
+  # openrazer (driver pour la souris)
+  #hardware.openrazer.enable = true;
   
   # extra packages
   environment.systemPackages = with pkgs; [
@@ -72,6 +70,7 @@
     gamescope
     openrazer-daemon
     (btop.override { rocmSupport = true; })
+    protontricks
   ];
 
   environment.sessionVariables = {
@@ -88,12 +87,30 @@
       extraEnv = {
         GAMEMODERUN = "1";
         PROTON_USE_NTSYNC = "1";
+        PROTON_ENABLE_WAYLAND = "1";
       };
     };
   };
 
   # gamemode
-  programs.gamemode.enable = true;
+  programs.gamemode = {
+    enable = true;
+    settings = {
+      general = {
+        reaper_freq = 5;
+        #desiredgov inutile, system par defaut en performance
+        #softrealtime = "auto"; #besoin de SCHED_ISO qui n'a jamais ete upstream
+        renice = 10;
+        ioprio = 0;
+        disable_splitlock = 1;
+      };
+#     gpu = {
+#       apply_gpu_optimisations = "accept-responsibility";
+#       gpu_device = 0;
+#       amd_performance_level = "high";
+#     };
+    };
+  };
   
   # thermal daemon
   services.thermald.enable = true;

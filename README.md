@@ -2,7 +2,7 @@ collections de configurations d'OS declaratives, immutables et reproductibles
 Installation automatisé  
 Maintenant GitOps avec maj et maintenance automatique (scrubbing, trimming, snapshots, garbage collection, ...)  
 moderne (zfs, btrfs, zram, ...)  
-Sécurisé (FDE, secure boot, measured boot, zpool chiffré, SOPS, impermanence)  
+Sécurisé (FDE, secure boot, measured boot, SOPS, impermanence)  
 optimizé (tcp fast open, bbr, parametrage des FS, kernel march=native et lto...)
 
 # NixOS
@@ -39,7 +39,7 @@ anywhere est lancé avec une commande :
 `<path to configuration>` peut être un dépôt git ou un chemin (e.g. `.` )
 
 > **warning** Warning
-> lors d'une installation par nixos-anywhere c'est le pc source qui build les packages pour le pc de destination, il faut donc penser à remplacer l'import de kernel.nix par boot.kernelPackages = pkgs.linuxPackages_latest; pour éviter une compilation en march=native sur une mauvaise architecure
+> lors d'une installation par nixos-anywhere c'est le pc source qui build les packages pour le pc de destination, il faut donc penser à remplacer le kernel cachyos par boot.kernelPackages = pkgs.linuxPackages_latest; pour éviter une compilation en march=native depuis une mauvaise architecure
 
 exemple depuis un dossier : `nix run github:nix-community/nixos-anywhere -- --generate-hardware-config nixos-facter ./facter.json  --flake .#hostname --target-host root@192.168.1.89`
 
@@ -50,16 +50,29 @@ une fois le facter.json creer on l'ajoute dans flake.nix sous la configuration d
 
 ## premier boot
 
+autounlock FDE :  
 `systemd-cryptenroll --tpm2-device auto /dev/nvme0n1p2` (enrôle le mot de passe de la partition LUKS dans le TPM2)  
 `nix-store --optimise` (on a l'optimization automatique mais elle ne s'applique qu'au nouveaux fichier)  
 
 Secure boot ici par Limine :
 
 `sbctl create-keys`  
-les enroller en setup mode (par default sur la vm) :  
+les enroller en setup mode :  
 - vérifier avec `bootctl status` que Secure Boot: disabled (setup)  
 - `sbctl enroll-keys -m -f` (-m seulement si le firmware n'est pas exposé comme pour vm)
 ajouter `boot.loader.limine.secureBoot.enable = true;` dans la config
 
 Limine procède aussi automatiquement au measured-boot :
 > Forced to yes when Secure Boot is active, and forced back to no if the firmware does not expose a TPM 2.0/CC measurement interface. See USAGE.md
+
+Pour SOPS :  
+Importer la clef age dans `/root/.config/sops/age/keys.txt`  
+
+## divers : BTRFS recovery
+
+en cas de d'impossibilite de montage du fs (pb d'extent par exemple) :  
+boot sur une clef bootable  
+unlock la partition `cryptsetup open /dev/nvme0n1p2 root`
+verification et rescue :
+- btrfs check /dev/mapper/root (check --repair echoue en cas de pb d'extent)
+- btrfs rescue (zero-log, ...)

@@ -11,7 +11,7 @@
               priority = 1;
               name = "ESP";
               type = "EF00";
-              size = "512M";
+              size = "1G";
               content = {
                 type = "filesystem";
                 format = "vfat";
@@ -24,15 +24,11 @@
               content = {
                 type = "luks";
                 name = "crypted";
-                settings = {
-                  allowDiscards = true;
-                };
                 content = {
                   type = "bcachefs";
                   filesystem = "permanence";
                   label = "os.os1";
                   extraFormatArgs = [
-                    "--discard"
                     "--force"
                   ];
                 };
@@ -52,6 +48,10 @@
         subvolumes = {
           "subvolumes/nix" = {
             mountpoint = "/nix";
+	          mountOptions = [
+              "defaults"
+              "noatime"
+            ];
           };
         };
       };

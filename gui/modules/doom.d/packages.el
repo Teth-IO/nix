@@ -15,7 +15,8 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; $DOOMDIR/packages.el
 
-(use-package nix-mode)
+(use-package nix-mode
+  :mode "\\.nix\\'")
 (use-package eglot
   :config
   ;; Ensure `nil` is in your PATH.

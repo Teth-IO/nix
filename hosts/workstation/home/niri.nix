@@ -42,12 +42,10 @@
       layout = {
         focus-ring.off = {};
         preset-column-widths._children = [
-          {proportion = 0.25;}
           {proportion = 0.5;}
-          {proportion = 0.75;}
           {proportion = 1.0;}
         ];
-        default-column-width = {proportion = 1.0;};
+        default-column-width = {proportion = 0.5;};
         gaps = 0;
         tab-indicator = {
           hide-when-single-tab = {};
