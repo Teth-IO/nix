@@ -3,13 +3,13 @@ odroid H5 :
  - IBECC
  - PCIe ASPM (économie d'énergie)
  - Core™ i3 Processor N300
- - ram 16go 4800MHz CL40-40-40-77 1.10V
-FDE avec impermanence
-root on tmpfs
-RAID1 BTRFS chiffré sous nvme
-secure-boot et sops-nix
-maintenance automatisé
-+ les goodies de la config de base
+ - ram 16go 4800MHz CL40-40-40-77 1.10V  
+FDE avec impermanence  
+root on tmpfs  
+RAID1 BTRFS chiffré sous nvme  
+secure-boot et sops-nix  
+maintenance automatisé  
+et les goodies de la config de base
 
 # boot process final
 
